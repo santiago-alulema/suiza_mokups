@@ -110,7 +110,12 @@
       if (m) {
         var v = lookup(m[1], scope);
         if (/^on[A-Z]/.test(n) || /^on[a-z]+$/.test(n)) {
-          if (typeof v === 'function') el.addEventListener(n.slice(2).toLowerCase(), v);
+          if (typeof v === 'function') {
+            var type = n.slice(2).toLowerCase();
+            el.addEventListener(type, (function (fn, ty) {
+              return function (e) { if (restoring && (ty === 'focus' || ty === 'blur')) return; return fn(e); };
+            })(v, type));
+          }
           continue;
         }
         if (v === false || v == null) continue;
@@ -126,6 +131,41 @@
     parent.appendChild(el);
   }
 
+  // Al volver a dibujar una pantalla se conserva lo que la persona escribió y dónde estaba el cursor.
+  var depth = 0, restoring = false;
+  function fieldKey(f) { return f.id || f.name || f.getAttribute('aria-label') || f.placeholder || f.type || f.localName; }
+  function fields() {
+    var app = document.getElementById('app'), seen = {}, out = [];
+    if (!app) return out;
+    app.querySelectorAll('input, textarea, select').forEach(function (f) {
+      var k = fieldKey(f); seen[k] = (seen[k] || 0) + 1; out.push({ key: k + '#' + seen[k], el: f });
+    });
+    return out;
+  }
+  function snapshot() {
+    var act = document.activeElement, snap = { vals: {}, focus: null };
+    fields().forEach(function (x) {
+      if (x.el.__dirty) snap.vals[x.key] = { v: x.el.value, c: x.el.checked };
+      if (x.el === act) snap.focus = { key: x.key, s: x.el.selectionStart, e: x.el.selectionEnd };
+    });
+    return snap;
+  }
+  function restore(snap) {
+    fields().forEach(function (x) {
+      var o = snap.vals[x.key];
+      if (o) {
+        if (x.el.type === 'checkbox' || x.el.type === 'radio') { if (!x.el.hasAttribute('checked')) x.el.checked = o.c; }
+        else if (x.el.type !== 'file') x.el.value = o.v;
+        x.el.__dirty = true;
+      }
+      if (snap.focus && snap.focus.key === x.key) {
+        try { x.el.focus({ preventScroll: true }); if (snap.focus.s != null) x.el.setSelectionRange(snap.focus.s, snap.focus.e); } catch (e) {}
+      }
+    });
+  }
+  document.addEventListener('input', function (e) { if (e.target) e.target.__dirty = true; }, true);
+  document.addEventListener('change', function (e) { if (e.target) e.target.__dirty = true; }, true);
+
   function create(name, props) {
     var reg = registry[name];
     var inst = new reg.Cls(props);
@@ -133,6 +173,12 @@
     inst.__name = name;
     inst.__children = {};
     inst.__render = function () {
+      var top = depth === 0, snap = top ? snapshot() : null;
+      depth++; restoring = true;
+      try { draw(); } finally { depth--; }
+      if (top) { restore(snap); restoring = false; }
+    };
+    function draw() {
       var vals = inst.renderVals() || {};
       var ctx = { prev: inst.__children, next: {}, count: {}, pending: [] };
       var frag = document.createDocumentFragment();
@@ -140,7 +186,7 @@
       inst.__el.replaceChildren(frag);
       inst.__children = ctx.next;
       ctx.pending.forEach(function (f) { f(); });
-    };
+    }
     inst.__mount = function (el) {
       inst.__el = el;
       inst.__render();

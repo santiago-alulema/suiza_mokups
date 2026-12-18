@@ -16,3 +16,6 @@ html[data-theme="dark"] select option{background:#151A31;color:#F1F2F7}
 @media (prefers-reduced-motion: no-preference){
   html.sz-anim *{transition: background-color .3s ease, color .3s ease, border-color .3s ease}
 }
+/* Foco visible para quien navega con teclado */
+:focus-visible{outline:3px solid #E52E30;outline-offset:3px}
+html[data-theme="dark"] :focus-visible{outline-color:#DEC508}

@@ -2,10 +2,10 @@
 (function () {
   var pages = [
     ['Entrada', [['index.html', 'Inicio'], ['Ciudad.html', 'Bienvenida: ciudad y entrega'], ['Login.html', 'Ingresar / Crear cuenta']]],
-    ['Comprar', [['Categorias.html', 'Todas las categorías'], ['Categoria.html', 'Listado de categoría'], ['Producto.html', 'Detalle de producto'], ['Carrito.html', 'Carrito y checkout']]],
+    ['Comprar', [['Categorias.html', 'Todas las categorías'], ['Categoria.html', 'Listado de categoría'], ['Producto.html', 'Detalle de producto'], ['Carrito.html', 'Carrito'], ['Checkout.html', 'Entrega, factura y pago'], ['Confirmacion.html', 'Pedido confirmado']]],
     ['Ahorrar', [['Promociones.html', 'Promociones'], ['OfertaDia.html', 'Oferta del día'], ['BabyDays.html', 'Baby Days'], ['Revista.html', 'Revista Mi Ahorro']]],
-    ['Cuenta y ayuda', [['Cuenta.html', 'Mi cuenta'], ['PlanSuiza.html', 'Plan Suiza Contigo'], ['Sucursales.html', 'Farmacias cercanas'], ['Chatbot.html', 'Asistente Suizito']]],
-    ['Celular', [['Movil.html', 'Inicio en el celular']]]
+    ['Cuenta y ayuda', [['Cuenta.html', 'Mi cuenta'], ['PlanSuiza.html', 'Plan Suiza Contigo'], ['Sucursales.html', 'Farmacias cercanas'], ['Chatbot.html', 'Asistente Suizito'], ['Estados.html', 'Estados y mensajes'], ['404.html', 'Página no encontrada']]],
+    ['Celular', [['Movil.html', 'Inicio en el celular'], ['MovilListado.html', 'Listado y filtros'], ['MovilProducto.html', 'Producto'], ['MovilCheckout.html', 'Finalizar compra']]]
   ];
   var here = location.pathname.split('/').pop() || 'index.html';
   var css = document.createElement('style');

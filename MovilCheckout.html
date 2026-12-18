@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Móvil · Checkout</title>
+<meta name="description" content="Farmacias Suiza. Lo mismo, pero más barato.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Farmacias Suiza">
+<meta property="og:title" content="Móvil · Checkout">
+<meta property="og:description" content="Farmacias Suiza. Lo mismo, pero más barato.">
+<meta property="og:image" content="assets/logo-text.png">
+<meta property="og:locale" content="es_EC">
+<meta name="theme-color" content="#E52E30">
+<link rel="icon" href="assets/isotipo.png">
+<script>try{if(localStorage.getItem('sz-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="assets/tema-oscuro.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@400;500;600;700;800&amp;family=Anton&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F5}
+a{color:#1C2241;text-decoration:none}a:hover{color:#E52E30}
+</style>
+<style>section[aria-label="Chat con Suizito"]{height:min(640px, calc(100vh - 120px)) !important}</style><style>body{background:#E9E8EC}#app{display:flex;justify-content:center;padding:40px 16px}</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<template id="tpl-Header">
+
+<header style="position: relative; z-index: 40; font-family: Asap, Roboto, sans-serif; color: var(--sz-ink, #1C2241); background: var(--sz-surface, #FFFFFF); box-shadow: 0 1px 0 #E5E4E4">
+  <div style="background: var(--sz-navy, #1C2241); color: #FFFFFF; font-size: 13px">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 6px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center">
+      <a href="Ciudad.html" style="display: flex; align-items: center; gap: 8px; color: #FFFFFF; background: rgba(255,255,255,0.08); border-radius: 999px; padding: 6px 12px 6px 8px">
+        <span style="width: 22px; height: 22px; border-radius: 50%; background: #E52E30; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path></svg></span>
+        Estás comprando en <strong style="color: #DEC508">{{city}}</strong>
+        <span style="text-decoration: underline; color: #C9CBE0">Cambiar ciudad</span>
+      </a>
+      <span style="display: flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DEC508; color: #1C2241; --sz-ink: #1C2241; --sz-ink2: #2A2F4F; --sz-muted: #3D4260; --sz-navy: #1C2241; --sz-red-ink: #AD191C; --sz-red-text: #E52E30"></span>Envío gratis desde $30 · Entregas en 60 min</span>
+      <nav aria-label="Enlaces de ayuda" style="display: flex; gap: 20px; flex-wrap: wrap">
+        <a href="#" style="color: #FFFFFF">Descarga tu factura</a>
+        <a href="#" style="color: #FFFFFF">Centro de ayuda</a>
+        <a href="#" style="color: #FFFFFF">Trabaja con nosotros</a>
+      </nav>
+    </div>
+  </div>
+  <div style="max-width: 1320px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px">
+    <a href="index.html" aria-label="Farmacias Suiza, inicio" style="display: flex; align-items: center; gap: 8px; flex-shrink: 0">
+      <img src="assets/logo-text.png" alt="Farmacias Suiza · Lo mismo, pero más barato" style="height: 58px; width: auto; display: block">
+      <img src="assets/isotipo.png" alt="" style="height: 60px; width: auto; display: block">
+    </a>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div role="radiogroup" aria-label="Cómo recibir tu pedido" style="display: flex; background: var(--sz-soft, #F4F3F3); border-radius: 999px; padding: 4px">
+        <button role="radio" aria-checked="{{homeSel}}" onClick="{{pickHome}}" style="{{homeStyle}}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>Domicilio
+        </button>
+        <button role="radio" aria-checked="{{storeSel}}" onClick="{{pickStore}}" style="{{storeStyle}}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"></path></svg>Retiro en local
+        </button>
+      </div>
+      <span style="font-size: 12px; color: var(--sz-muted, #5B5F73); padding-left: 12px">{{modeHint}}</span>
+    </div>
+    <form role="search" style="position: relative; flex: 1 1 340px; display: flex; align-items: center; background: var(--sz-surface, #FFFFFF); border: 1.5px solid var(--sz-line, #D6D5D5); border-radius: 999px; padding: 5px 5px 5px 18px; min-width: 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B5F73" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Buscar</label>
+      <input id="q" type="search" autocomplete="off" aria-controls="sugerencias" aria-expanded="{{sugTxt}}" onFocus="{{openSug}}" onBlur="{{closeSugLater}}" placeholder="Busca medicamentos, marcas o síntomas" style="flex: 1; min-width: 0; border: 0; outline: none; font-family: inherit; font-size: 15px; padding: 10px 12px; color: var(--sz-ink, #1C2241); background: transparent">
+      <button type="submit" style="height: 42px; border-radius: 999px; border: 0; background: #E52E30; color: #FFFFFF; font-family: inherit; font-weight: 700; font-size: 14px; padding: 0 20px; cursor: pointer; flex-shrink: 0">Buscar</button>
+      <sc-if value="{{sugOpen}}" hint-placeholder-val="{{ false }}">
+        <div id="sugerencias" role="region" aria-label="Sugerencias de búsqueda" style="position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 50; background: var(--sz-surface, #FFFFFF); color: var(--sz-ink, #1C2241); border: 1px solid var(--sz-line, #E5E4E4); border-radius: 22px; box-shadow: 0 24px 60px rgba(28,34,65,0.2); padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--sz-red-ink, #AD191C)">LO MÁS BUSCADO</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{popular}}" as="w" hint-placeholder-count="6"><a href="Categoria.html" style="background: var(--sz-soft, #F4F3F3); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 600">{{w}}</a></sc-for>
+            </div>
+            <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--sz-red-ink, #AD191C); margin-top: 8px">POR PRINCIPIO ACTIVO</span>
+            <a href="Categoria.html" style="font-size: 14px; font-weight: 600">Paracetamol · 24 productos</a>
+            <a href="Categoria.html" style="font-size: 14px; font-weight: 600">Ibuprofeno · 18 productos</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--sz-red-ink, #AD191C)">PRODUCTOS SUGERIDOS</span>
+            <sc-for list="{{sugProducts}}" as="sp" hint-placeholder-count="3">
+              <a href="Producto.html" style="display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 12px">
+                <span style="width: 44px; height: 44px; border-radius: 10px; background: {{sp.bg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="30" width="76" height="66" rx="8" fill="#FFFFFF" stroke="currentColor" stroke-width="4"></rect><rect x="22" y="30" width="76" height="20" rx="8" fill="{{sp.c}}"></rect></svg></span>
+                <span style="flex: 1; display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{sp.name}}</span><strong style="font-size: 14px">{{sp.price}}</strong></span>
+              </a>
+            </sc-for>
+            <a href="Categoria.html" style="font-size: 14px; font-weight: 700; color: var(--sz-red-text, #E52E30)">Ver todos los resultados →</a>
+          </div>
+        </div>
+      </sc-if>
+    </form>
+    <div style="display: flex; align-items: center; gap: 6px">
+      <button onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--sz-line, #D6D5D5); background: var(--sz-surface, #FFFFFF); color: var(--sz-ink, #1C2241); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DEC508" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></sc-if>
+      </button>
+      <a href="Login.html" style="display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 999px; min-height: 44px; box-sizing: border-box">
+        <span style="width: 38px; height: 38px; border-radius: 50%; background: var(--sz-red-tint, #FDECEC); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E52E30" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+        <span style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 12px; color: var(--sz-muted, #5B5F73)">Hola, ingresa</span><span style="font-size: 14px; font-weight: 700">Mi cuenta</span></span>
+      </a>
+      <a href="Carrito.html" aria-label="Carrito, 3 productos" style="position: relative; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px 0 12px; border-radius: 999px; background: var(--sz-navy, #1C2241); color: #FFFFFF">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 8H6.2"></path><circle cx="9.5" cy="20" r="1.3"></circle><circle cx="17" cy="20" r="1.3"></circle></svg>
+        <span style="font-weight: 700; font-size: 14px; color: #FFFFFF">$31.00</span>
+        <span style="position: absolute; top: -6px; right: -4px; min-width: 22px; height: 22px; border-radius: 11px; background: #E52E30; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF">3</span>
+      </a>
+    </div>
+  </div>
+  <div style="border-top: 1px solid var(--sz-line, #F0EFEF)">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+      <button onClick="{{toggleMega}}" aria-expanded="{{megaTxt}}" aria-controls="menu-categorias" style="display: flex; align-items: center; gap: 8px; background: #E52E30; color: #FFFFFF; border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-family: inherit; font-weight: 700; font-size: 14px; margin-right: 8px; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+        Categorías
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="transform: {{megaRot}}"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <a href="Sucursales.html" style="padding: 10px 12px; font-size: 14px; font-weight: 600">Farmacias cercanas</a>
+      <a href="Promociones.html" style="display: flex; align-items: center; gap: 6px; padding: 10px 12px; font-size: 14px; font-weight: 600">Promociones <span style="background: #DEC508; color: #1C2241; --sz-ink: #1C2241; --sz-ink2: #2A2F4F; --sz-muted: #3D4260; --sz-navy: #1C2241; --sz-red-ink: #AD191C; --sz-red-text: #E52E30; color: var(--sz-ink, #1C2241); font-size: 12px; font-weight: 800; border-radius: 6px; padding: 2px 6px">-35%</span></a>
+      <a href="OfertaDia.html" style="padding: 10px 12px; font-size: 14px; font-weight: 600">Oferta del día</a>
+      <a href="PlanSuiza.html" style="padding: 10px 12px; font-size: 14px; font-weight: 600">Plan Suiza Contigo</a>
+      <a href="BabyDays.html" style="padding: 10px 12px; font-size: 14px; font-weight: 600">Baby Days</a>
+      <a href="Revista.html" style="padding: 10px 12px; font-size: 14px; font-weight: 600">Revista Mi Ahorro</a>
+      <a href="#" style="margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--sz-ink, #1C2241)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E52E30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"></path></svg>
+        Pide por WhatsApp
+      </a>
+    </div>
+  </div>
+  <sc-if value="{{megaOpen}}" hint-placeholder-val="{{ false }}">
+    <div id="menu-categorias" role="region" aria-label="Menú de categorías" style="position: absolute; left: 0; right: 0; top: 100%; z-index: 45; background: var(--sz-surface, #FFFFFF); border-top: 1px solid var(--sz-line, #E5E4E4); box-shadow: 0 30px 60px rgba(28,34,65,0.18)">
+      <div style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px">
+        <div style="flex: 999 1 640px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px 24px">
+          <sc-for list="{{megaCats}}" as="mc" hint-placeholder-count="9">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <a href="Categoria.html" style="font-size: 15px; font-weight: 800">{{mc.name}}</a>
+              <sc-for list="{{mc.subs}}" as="ms" hint-placeholder-count="3"><a href="Categoria.html" style="font-size: 14px; color: var(--sz-ink2, #3D4260)">{{ms}}</a></sc-for>
+            </div>
+          </sc-for>
+        </div>
+        <a href="Promociones.html" style="flex: 1 1 260px; position: relative; overflow: hidden; min-height: 220px; border-radius: 22px; background: #E52E30; color: #FFFFFF; padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #FFFFFF">PROMO DEL MES</span>
+          <span style="font-family: Anton, Impact, sans-serif; font-size: 52px; line-height: 0.95; color: #FFFFFF">-35%</span>
+          <span style="font-size: 15px; font-weight: 700; max-width: 140px; color: #FFFFFF">en analgésicos y antigripales</span>
+          <img src="assets/ola.png" alt="" style="position: absolute; right: 8px; bottom: -10px; height: 170px">
+        </a>
+      </div>
+      <div style="max-width: 1320px; margin: 0 auto; padding: 0 24px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+        <a href="Categorias.html" style="font-weight: 700; color: var(--sz-red-text, #E52E30)">Ver todas las categorías →</a>
+        <button onClick="{{toggleMega}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--sz-line, #D6D5D5); background: transparent; color: var(--sz-ink, #1C2241); font-family: inherit; font-weight: 700; cursor: pointer">Cerrar</button>
+      </div>
+    </div>
+  </sc-if>
+</header>
+</template>
+<script>DC.register("Header", document.getElementById("tpl-Header"), (function (DCLogic) {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'home', dark: false, sug: false, mega: false }; }
+  componentDidMount() {
+    let t = null;
+    try { t = localStorage.getItem('sz-theme'); } catch (e) {}
+    if (t === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); this.setState({ dark: true }); }
+  }
+  toggleTheme() {
+    const d = !this.state.dark;
+    const root = document.documentElement;
+    root.classList.add('sz-anim');
+    root.setAttribute('data-theme', d ? 'dark' : 'light');
+    try { localStorage.setItem('sz-theme', d ? 'dark' : 'light'); } catch (e) {}
+    this.setState({ dark: d });
+  }
+
+  renderVals() {
+    const home = this.state.mode === 'home';
+    const base = 'display: flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; padding: 0 14px; height: 38px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ';
+    const on = 'background: var(--sz-surface, #FFFFFF); color: var(--sz-red-text, #E52E30); box-shadow: 0 2px 6px rgba(28,34,65,0.12)';
+    const off = 'background: transparent; color: var(--sz-muted, #5B5F73)';
+    return {
+      isDark: !!this.state.dark, isLight: !this.state.dark, themeLabel: this.state.dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro', toggleTheme: () => this.toggleTheme(),
+      sugOpen: this.state.sug, sugTxt: this.state.sug ? 'true' : 'false',
+      openSug: () => { if (!this.state.sug) this.setState({ sug: true, mega: false }); },
+      closeSugLater: () => { setTimeout(() => { const a = document.activeElement; if (!(a && a.id === 'q') && this.state.sug) this.setState({ sug: false }); }, 200); },
+      popular: ['Paracetamol', 'Protector solar', 'Vitamina C', 'Pañales', 'Suero oral', 'Antigripal'],
+      sugProducts: [
+        { name: 'Paracetamol 500 mg × 20', price: '$1.95', bg: 'var(--sz-red-tint, #FDECEC)', c: '#E52E30' },
+        { name: 'Protector solar FPS 50+ 50 ml', price: '$18.10', bg: 'var(--sz-yellow-tint, #FBF6D9)', c: '#DEC508' },
+        { name: 'Vitamina C 1 g × 10', price: '$3.20', bg: 'var(--sz-navy-tint, #EEF0F7)', c: '#1C2241' },
+      ],
+      megaOpen: this.state.mega, megaTxt: this.state.mega ? 'true' : 'false', megaRot: this.state.mega ? 'rotate(180deg)' : 'none',
+      toggleMega: () => this.setState({ mega: !this.state.mega, sug: false }),
+      megaCats: [
+        { name: 'Medicamentos y salud', subs: ['Dolor y fiebre', 'Gripe y tos', 'Digestivo'] },
+        { name: 'Cuidado personal', subs: ['Cuidado oral', 'Desodorantes', 'Cabello'] },
+        { name: 'Belleza y dermocosmética', subs: ['Protección solar', 'Facial', 'Corporal'] },
+        { name: 'Bebés y mamás', subs: ['Pañales', 'Toallitas', 'Fórmulas'] },
+        { name: 'Nutrición y vitaminas', subs: ['Multivitamínicos', 'Vitamina C', 'Omega 3'] },
+        { name: 'Medicamentos naturales', subs: ['Infusiones', 'Fitoterapia', 'Aceites'] },
+        { name: 'Bienestar y salud sexual', subs: ['Preservativos', 'Pruebas de embarazo'] },
+        { name: 'Equipos médicos', subs: ['Tensiómetros', 'Glucómetros', 'Termómetros'] },
+        { name: 'Primeros auxilios', subs: ['Botiquín', 'Gasas y vendas', 'Antisépticos'] },
+      ],
+      city: this.props.city ?? 'Azogues',
+      homeSel: home ? 'true' : 'false', storeSel: home ? 'false' : 'true',
+      homeStyle: base + (home ? on : off), storeStyle: base + (home ? off : on),
+      pickHome: () => this.setState({ mode: 'home' }),
+      pickStore: () => this.setState({ mode: 'store' }),
+      modeHint: home ? 'Llega hoy en 60 min · Agregar dirección' : 'Suiza Centro · Listo en 30 min',
+    };
+  }
+}
+
+return Component;
+})(DC.DCLogic), {"city": "Azogues"});</script>
+<template id="tpl-Footer">
+
+<footer style="font-family: Asap, Roboto, sans-serif; color: var(--sz-ink, #1C2241); background: var(--sz-soft2, #E5E4E4)">
+  <div style="max-width: 1320px; margin: 0 auto; padding: 56px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px">
+    <div style="display: flex; flex-direction: column; gap: 18px; grid-column: span 2; max-width: 420px">
+      <img src="assets/logo-text.png" alt="Farmacias Suiza · Lo mismo, pero más barato" style="height: 70px; width: auto; align-self: flex-start">
+      <p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--sz-ink2, #3D4260)">Medicamentos y cuidado personal al mejor precio, con farmacias de barrio y de turno 24 horas.</p>
+      <form style="display: flex; flex-direction: column; gap: 8px">
+        <label for="nl" style="font-size: 14px; font-weight: 700">Recibe las ofertas de la semana</label>
+        <div style="display: flex; gap: 8px; background: var(--sz-surface, #FFFFFF); border-radius: 999px; padding: 5px">
+          <input id="nl" type="email" placeholder="tu@correo.com" style="flex: 1; min-width: 0; border: 0; outline: none; font-family: inherit; font-size: 15px; padding: 0 14px; background: transparent; color: var(--sz-ink, #1C2241)">
+          <button style="border: 0; background: #E52E30; color: #FFFFFF; font-family: inherit; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 0 20px; height: 44px; cursor: pointer">Suscribirme</button>
+        </div>
+      </form>
+    </div>
+    <nav aria-label="Nuestra compañía" style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+      <strong style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sz-red-ink, #AD191C)">Nuestra compañía</strong>
+      <a href="#">Contáctenos</a>
+      <a href="Sucursales.html">Sucursales</a>
+      <a href="#">Alquila tu local</a>
+      <a href="#">Trabaja con nosotros</a>
+    </nav>
+    <nav aria-label="Centro de ayuda" style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+      <strong style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sz-red-ink, #AD191C)">Centro de ayuda</strong>
+      <a href="#">Descarga tu factura</a>
+      <a href="#">Promociones</a>
+      <a href="#">Revista Mi Ahorro</a>
+      <a href="#">Preguntas frecuentes</a>
+    </nav>
+    <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+      <strong style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sz-red-ink, #AD191C)">Síguenos</strong>
+      <div style="display: flex; gap: 10px">
+        <a href="#" aria-label="Facebook" style="width: 44px; height: 44px; border-radius: 50%; background: var(--sz-navy, #1C2241); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"></path></svg></a>
+        <a href="#" aria-label="Instagram" style="width: 44px; height: 44px; border-radius: 50%; background: var(--sz-navy, #1C2241); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg></a>
+        <a href="#" aria-label="TikTok" style="width: 44px; height: 44px; border-radius: 50%; background: var(--sz-navy, #1C2241); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v12a4 4 0 1 1-4-4M14 3c.5 3 2.5 5 6 5"></path></svg></a>
+      </div>
+      <span style="color: var(--sz-ink2, #3D4260)">@farmaciasuiza</span>
+      <span style="color: var(--sz-ink2, #3D4260)">www.farmaciasuiza.com</span>
+    </div>
+  </div>
+  <div style="border-top: 1px solid var(--sz-line, #D6D5D5)">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 22px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; font-size: 13px; line-height: 1.55; color: var(--sz-ink2, #3D4260)">
+      <div><strong style="display: block; color: var(--sz-ink, #1C2241); font-size: 13px">[RAZÓN SOCIAL]</strong>RUC [NÚMERO DE RUC]<br>Matriz: [DIRECCIÓN], Azogues, Ecuador</div>
+      <div><strong style="display: block; color: var(--sz-ink, #1C2241); font-size: 13px">Farmacia autorizada</strong>Permiso de funcionamiento ARCSA N.º [NÚMERO]<br>Químico farmacéutico responsable: [NOMBRE]</div>
+      <div><strong style="display: block; color: var(--sz-ink, #1C2241); font-size: 13px">Atención al cliente</strong>[TELÉFONO] · [CORREO]<br>Lunes a domingo, 07:00 a 22:00</div>
+      <div><strong style="display: block; color: var(--sz-ink, #1C2241); font-size: 13px">Medios de pago</strong>Tarjetas de crédito y débito, transferencia y pago contra entrega.</div>
+    </div>
+  </div>
+  <div style="background: var(--sz-navy, #1C2241); color: #C9CBE0; font-size: 13px">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px">
+      <span>© 2026 Farmacias Suiza. Todos los derechos reservados.</span>
+      <nav aria-label="Información legal" style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="#" style="color: #FFFFFF">Términos y condiciones</a><a href="#" style="color: #FFFFFF">Política de privacidad</a><a href="#" style="color: #FFFFFF">Política de cookies</a><a href="#" style="color: #FFFFFF">Cambios y devoluciones</a><a href="#" style="color: #FFFFFF">Bases de las promociones</a></nav>
+    </div>
+  </div>
+</footer>
+</template>
+<script>DC.register("Footer", document.getElementById("tpl-Footer"), (function (DCLogic) {
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+return Component;
+})(DC.DCLogic), {});</script>
+<template id="tpl-Chatbot">
+
+<section aria-label="Chat con Suizito" style="width: 400px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--sz-surface, #FFFFFF); border-radius: 28px; overflow: hidden; box-shadow: 0 24px 60px rgba(28,34,65,0.25); font-family: Asap, Roboto, sans-serif; color: var(--sz-ink, #1C2241)">
+  <header style="position: relative; overflow: hidden; background: #E52E30; padding: 18px 20px; display: flex; align-items: center; gap: 12px; color: #FFFFFF; flex-shrink: 0">
+    <div style="position: absolute; right: -40px; top: -60px; width: 160px; height: 160px; border-radius: 50%; background: #AD191C"></div>
+    <span style="position: relative; width: 52px; height: 52px; border-radius: 50%; background: var(--sz-surface, #FFFFFF); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; flex-shrink: 0"><img src="assets/suizito.png" alt="" style="width: 52px; margin-bottom: -20px"></span>
+    <span style="position: relative; flex: 1; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px; color: #FFFFFF">Suizito</strong><span style="font-size: 13px; color: #FFE3E3; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #7FE0A0"></span>Asistente virtual · En línea</span></span>
+    <button aria-label="Minimizar chat" style="position: relative; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.16); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+  </header>
+
+  <div style="flex: 1; overflow-y: auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; background: var(--sz-soft, #F6F5F5)">
+    <p style="margin: 0; font-size: 12px; line-height: 1.45; color: var(--sz-ink2, #3D4260); background: var(--sz-surface, #FFFFFF); border: 1px solid var(--sz-line, #E5E4E4); border-radius: 12px; padding: 8px 10px">Suizito orienta sobre productos y pedidos. No da diagnósticos ni reemplaza la consulta médica. Ante una emergencia, llama al 911.</p>
+    <span style="align-self: center; font-size: 12px; color: var(--sz-muted2, #6B6F80)">Hoy · 15:16</span>
+    <div style="align-self: flex-start; max-width: 84%; background: var(--sz-surface, #FFFFFF); border-radius: 18px 18px 18px 4px; padding: 12px 14px; font-size: 15px; line-height: 1.45">¡Hola! Soy Suizito. Puedo ayudarte a encontrar productos, ver el estado de tu pedido o la farmacia de turno más cercana.</div>
+    <sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+      <sc-if value="{{m.user}}" hint-placeholder-val="{{ true }}">
+        <div style="align-self: flex-end; max-width: 80%; background: var(--sz-navy, #1C2241); color: #FFFFFF; border-radius: 18px 18px 4px 18px; padding: 12px 14px; font-size: 15px; line-height: 1.45">{{m.text}}</div>
+      </sc-if>
+      <sc-if value="{{m.bot}}" hint-placeholder-val="{{ false }}">
+        <div style="align-self: flex-start; max-width: 84%; background: var(--sz-surface, #FFFFFF); border-radius: 18px 18px 18px 4px; padding: 12px 14px; font-size: 15px; line-height: 1.45">{{m.text}}</div>
+      </sc-if>
+      <sc-if value="{{m.product}}" hint-placeholder-val="{{ false }}">
+        <div style="align-self: flex-start; width: 84%; background: var(--sz-surface, #FFFFFF); border-radius: 18px; padding: 10px; display: flex; align-items: center; gap: 12px; box-sizing: border-box">
+          <span style="width: 60px; height: 60px; border-radius: 12px; background: var(--sz-yellow-tint, #FBF6D9); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="40" height="40" viewBox="0 0 120 120" aria-hidden="true"><path d="M38 20h44l-6 76H44z" fill="#FFFFFF" stroke="currentColor" stroke-width="3"></path><rect x="42" y="44" width="36" height="22" rx="3" fill="#DEC508"></rect></svg></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 13px; font-weight: 600; line-height: 1.3">Protector solar FPS 50+ 50 ml</span><span style="font-size: 16px; font-weight: 800">$18.10 <span style="font-size: 12px; font-weight: 400; color: var(--sz-muted2, #6B6F80); text-decoration: line-through">$27.84</span></span></span>
+          <button aria-label="Agregar al carrito" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: #E52E30; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+        </div>
+      </sc-if>
+    </sc-for>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+      <sc-for list="{{quick}}" as="q" hint-placeholder-count="4">
+        <button onClick="{{q.pick}}" style="font-family: inherit; font-size: 13px; font-weight: 700; color: var(--sz-red-text, #E52E30); background: var(--sz-surface, #FFFFFF); border: 1.5px solid #F5B5B6; border-radius: 999px; padding: 8px 12px; cursor: pointer; min-height: 38px">{{q.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <form style="display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--sz-line, #E5E4E4); flex-shrink: 0">
+    <button type="button" aria-label="Adjuntar receta" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--sz-soft, #F4F3F3); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.3 3.3 0 0 1 4.7 4.7L10.2 17a1.7 1.7 0 0 1-2.4-2.4L15.5 7"></path></svg></button>
+    <label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Escribe tu mensaje</label>
+    <input id="msg" placeholder="Escribe tu consulta…" style="flex: 1; min-width: 0; height: 44px; border: 0; border-radius: 999px; background: var(--sz-soft, #F4F3F3); padding: 0 16px; font-family: inherit; font-size: 15px; color: var(--sz-ink, #1C2241); outline: none">
+    <button type="button" aria-label="Enviar" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #E52E30; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"></path></svg></button>
+  </form>
+</section>
+</template>
+<script>DC.register("Chatbot", document.getElementById("tpl-Chatbot"), (function (DCLogic) {
+
+class Component extends DCLogic {
+  componentDidMount() {
+    let t = null;
+    try { t = localStorage.getItem('sz-theme'); } catch (e) {}
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  constructor(p) {
+    super(p);
+    this.state = { msgs: [
+      { user: true, text: '¿Tienen protector solar en oferta?' },
+      { bot: true, text: '¡Sí! Esta semana tienes 35% de descuento. Este es el más pedido:' },
+      { product: true },
+    ] };
+  }
+  renderVals() {
+    const answers = {
+      'Estado de mi pedido': 'Tu pedido #A-2841 está en camino. Llega en unos 25 minutos.',
+      'Farmacia de turno': 'Suiza Centro, a 0,4 km, está abierta las 24 horas.',
+      'Subir mi receta': 'Adjunta una foto de tu receta con el clip y un químico farmacéutico la revisa.',
+      'Hablar con un farmacéutico': 'Te conecto con un químico farmacéutico. Tiempo de espera: menos de 2 minutos.',
+    };
+    const quick = Object.keys(answers).map((label) => ({
+      label,
+      pick: () => this.setState({ msgs: [...this.state.msgs, { user: true, text: label }, { bot: true, text: answers[label] }] }),
+    }));
+    return { msgs: this.state.msgs.slice(-5), quick };
+  }
+}
+
+return Component;
+})(DC.DCLogic), {});</script>
+<template id="tpl-Cookies">
+
+<sc-if value="{{visible}}" hint-placeholder-val="{{ true }}">
+<section role="dialog" aria-labelledby="ck-title" aria-describedby="ck-text" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; width: min(720px, calc(100% - 32px)); box-sizing: border-box; background: var(--sz-surface, #FFFFFF); color: var(--sz-ink, #1C2241); border: 1px solid var(--sz-line, #E5E4E4); border-radius: 24px; box-shadow: 0 24px 60px rgba(28,34,65,0.25); padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; font-family: Asap, Roboto, sans-serif">
+  <div style="display: flex; gap: 14px; align-items: flex-start">
+    <img src="assets/isotipo.png" alt="" style="height: 44px; flex-shrink: 0">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h2 id="ck-title" style="margin: 0; font-size: 17px; font-weight: 800">Usamos cookies</h2>
+      <p id="ck-text" style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--sz-ink2, #3D4260)">Las necesarias hacen funcionar la tienda. Con tu permiso usamos otras para medir visitas y mostrarte ofertas útiles. <a href="#" style="color: var(--sz-red-text, #E52E30); text-decoration: underline">Política de cookies</a></p>
+    </div>
+  </div>
+  <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--sz-line, #E5E4E4); padding-top: 12px">
+      <label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><span><strong>Necesarias</strong> · siempre activas</span><input type="checkbox" checked="" disabled="" style="width: 20px; height: 20px; accent-color: #E52E30"></label>
+      <label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><span><strong>Analíticas</strong> · cómo se usa la tienda</span><input type="checkbox" style="width: 20px; height: 20px; accent-color: #E52E30"></label>
+      <label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><span><strong>Publicidad</strong> · ofertas a tu medida</span><input type="checkbox" style="width: 20px; height: 20px; accent-color: #E52E30"></label>
+    </div>
+  </sc-if>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+    <button onClick="{{toggle}}" aria-expanded="{{openTxt}}" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; color: var(--sz-ink, #1C2241); font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: underline">{{cfgLabel}}</button>
+    <button onClick="{{close}}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--sz-ink, #1C2241); background: transparent; color: var(--sz-ink, #1C2241); font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{secondLabel}}</button>
+    <button onClick="{{close}}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #E52E30; color: #FFFFFF; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Aceptar todas</button>
+  </div>
+</section>
+</sc-if>
+</template>
+<script>DC.register("Cookies", document.getElementById("tpl-Cookies"), (function (DCLogic) {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { hidden: false, open: false }; }
+  componentDidMount() {
+    let v = null;
+    try { v = localStorage.getItem('sz-cookies'); } catch (e) {}
+    if (v) this.setState({ hidden: true });
+  }
+  renderVals() {
+    const st = this.state;
+    return {
+      visible: !st.hidden, open: st.open, openTxt: st.open ? 'true' : 'false',
+      cfgLabel: st.open ? 'Ocultar opciones' : 'Configurar',
+      secondLabel: st.open ? 'Guardar mi elección' : 'Solo necesarias',
+      toggle: () => this.setState({ open: !st.open }),
+      close: () => { try { localStorage.setItem('sz-cookies', '1'); } catch (e) {} this.setState({ hidden: true }); },
+    };
+  }
+}
+
+return Component;
+})(DC.DCLogic), {});</script>
+<template id="tpl-MobileCheckout">
+
+<div style="width: 390px; height: 1560px; position: relative; overflow: hidden; box-sizing: border-box; background: var(--sz-soft, #F6F5F5); font-family: Asap, Roboto, sans-serif; color: var(--sz-ink, #1C2241)">
+  <header style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--sz-surface, #FFFFFF); border-bottom: 1px solid var(--sz-line, #EEEDED)">
+    <a href="MovilProducto.html" aria-label="Volver" style="width: 44px; height: 44px; border-radius: 14px; background: var(--sz-soft, #F4F3F3); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+    <h1 style="flex: 1; margin: 0; font-size: 18px; font-weight: 800; text-align: center">Finalizar compra</h1>
+    <span style="width: 44px"></span>
+  </header>
+  <ol aria-label="Pasos" style="list-style: none; margin: 0; padding: 12px 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--sz-surface, #FFFFFF)">
+    <li aria-current="step" style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700"><span style="height: 5px; border-radius: 3px; background: #E52E30"></span>1 · Entrega</li>
+    <li style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--sz-muted, #5B5F73)"><span style="height: 5px; border-radius: 3px; background: var(--sz-line, #E5E4E4)"></span>2 · Factura</li>
+    <li style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--sz-muted, #5B5F73)"><span style="height: 5px; border-radius: 3px; background: var(--sz-line, #E5E4E4)"></span>3 · Pago</li>
+  </ol>
+  <main style="padding: 14px 16px 130px; display: flex; flex-direction: column; gap: 14px">
+    <section style="background: var(--sz-surface, #FFFFFF); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 800">¿Cómo lo recibes?</h2>
+      <div role="radiogroup" aria-label="Forma de entrega" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button role="radio" aria-checked="{{homeSel}}" onClick="{{pickHome}}" style="{{homeStyle}}"><strong style="font-size: 15px">Domicilio</strong><span style="font-size: 13px; color: var(--sz-ink2, #3D4260)">Hoy · $1.50</span></button>
+        <button role="radio" aria-checked="{{storeSel}}" onClick="{{pickStore}}" style="{{storeStyle}}"><strong style="font-size: 15px">Retiro</strong><span style="font-size: 13px; color: var(--sz-ink2, #3D4260)">Gratis · 30 min</span></button>
+      </div>
+      <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Dirección<input autocomplete="street-address" placeholder="Calle, número y referencia" style="height: 50px; border: 1.5px solid var(--sz-line, #D6D5D5); border-radius: 14px; padding: 0 14px; font-family: inherit; font-size: 15px; color: var(--sz-ink, #1C2241); background: transparent; width: 100%; box-sizing: border-box"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Celular<input type="tel" autocomplete="tel" placeholder="09XXXXXXXX" style="height: 50px; border: 1.5px solid var(--sz-line, #D6D5D5); border-radius: 14px; padding: 0 14px; font-family: inherit; font-size: 15px; color: var(--sz-ink, #1C2241); background: transparent; width: 100%; box-sizing: border-box"></label>
+      </sc-if>
+      <sc-if value="{{isStore}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px; border-radius: 16px; border: 2px solid #E52E30; background: var(--sz-red-tint, #FDECEC)"><span style="display: flex; flex-direction: column"><strong style="font-size: 15px">Suiza Centro</strong><span style="font-size: 13px; color: var(--sz-ink2, #3D4260)">0,4 km · Abierta 24 horas</span></span><a href="Sucursales.html" style="font-size: 14px; font-weight: 700; color: var(--sz-red-text, #E52E30)">Cambiar</a></div>
+      </sc-if>
+    </section>
+    <section style="background: var(--sz-surface, #FFFFFF); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 800">Factura</h2>
+      <label style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; font-weight: 600"><span>Consumidor final</span><input type="checkbox" onClick="{{toggleCF}}" checked="{{cf}}" style="width: 22px; height: 22px; accent-color: #E52E30"></label>
+      <sc-if value="{{withData}}" hint-placeholder-val="{{ true }}">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Cédula o RUC<input inputmode="numeric" placeholder="10 o 13 dígitos" style="height: 50px; border: 1.5px solid var(--sz-line, #D6D5D5); border-radius: 14px; padding: 0 14px; font-family: inherit; font-size: 15px; color: var(--sz-ink, #1C2241); background: transparent; width: 100%; box-sizing: border-box"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Correo para la factura<input type="email" autocomplete="email" placeholder="tu@correo.com" style="height: 50px; border: 1.5px solid var(--sz-line, #D6D5D5); border-radius: 14px; padding: 0 14px; font-family: inherit; font-size: 15px; color: var(--sz-ink, #1C2241); background: transparent; width: 100%; box-sizing: border-box"></label>
+      </sc-if>
+    </section>
+    <section style="background: var(--sz-surface, #FFFFFF); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+      <h2 style="margin: 0 0 4px; font-size: 18px; font-weight: 800">Resumen</h2>
+      <div style="display: flex; justify-content: space-between; color: var(--sz-ink2, #3D4260)"><span>Subtotal tarifa 0 %</span><span>$12.90</span></div>
+      <div style="display: flex; justify-content: space-between; color: var(--sz-ink2, #3D4260)"><span>Subtotal tarifa 15 %</span><span>$15.74</span></div>
+      <div style="display: flex; justify-content: space-between; color: var(--sz-ink2, #3D4260)"><span>IVA 15 %</span><span>$2.36</span></div>
+      <div style="display: flex; justify-content: space-between; color: var(--sz-ink2, #3D4260)"><span>Envío</span><span>{{ship}}</span></div>
+      <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 18px; margin-top: 4px"><span>Total</span><span>{{total}}</span></div>
+    </section>
+  </main>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--sz-surface, #FFFFFF); border-top: 1px solid var(--sz-line, #E5E4E4); padding: 12px 16px 22px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 -10px 30px rgba(28,34,65,0.08)">
+    <a href="Confirmacion.html" style="height: 54px; border-radius: 999px; background: #E52E30; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px">Continuar al pago · {{total}}</a>
+    <span style="font-size: 12px; text-align: center; color: var(--sz-muted, #5B5F73)">Pago seguro · precios con IVA incluido</span>
+  </div>
+</div>
+</template>
+<script>DC.register("MobileCheckout", document.getElementById("tpl-MobileCheckout"), (function (DCLogic) {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'home', cf: false }; }
+  renderVals() {
+    const st = this.state, home = st.mode === 'home';
+    const card = 'font-family: inherit; color: var(--sz-ink, #1C2241); text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 16px; cursor: pointer; ';
+    const on = 'background: var(--sz-red-tint, #FDECEC); border: 2px solid #E52E30', off = 'background: var(--sz-surface, #FFFFFF); border: 2px solid var(--sz-line, #E5E4E4)';
+    const total = 31.00 + (home ? 1.5 : 0);
+    return { homeSel: home ? 'true' : 'false', storeSel: home ? 'false' : 'true', homeStyle: card + (home ? on : off), storeStyle: card + (home ? off : on),
+      pickHome: () => this.setState({ mode: 'home' }), pickStore: () => this.setState({ mode: 'store' }), isHome: home, isStore: !home,
+      cf: st.cf, withData: !st.cf, toggleCF: () => this.setState({ cf: !st.cf }),
+      ship: home ? '$1.50' : 'Gratis', total: '$' + total.toFixed(2) };
+  }
+}
+
+return Component;
+})(DC.DCLogic), {});</script>
+<script>DC.start("MobileCheckout");</script>
+<script src="proto-nav.js"></script>
+</body>
+</html>
