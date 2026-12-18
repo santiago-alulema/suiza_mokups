@@ -1,0 +1,18 @@
+/* Farmacias Suiza · modo oscuro. Se activa con <html data-theme="dark">. */
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --sz-surface:#151A31; --sz-soft:#0E1224; --sz-soft2:#1B2140;
+  --sz-ink:#F1F2F7; --sz-ink2:#C9CCE0; --sz-muted:#A9ADC7; --sz-muted2:#9A9FBC;
+  --sz-line:#2B3156; --sz-navy:#2A3266;
+  --sz-red-tint:#3B1B24; --sz-yellow-tint:#302C12; --sz-navy-tint:#222A4D; --sz-blue-tint:#1A2A42;
+  --sz-green-tint:#163322; --sz-green:#7FD59B;
+  --sz-red-ink:#FF8587; --sz-red-text:#FF6466;
+}
+html[data-theme="dark"] body{background:#0E1224}
+html[data-theme="dark"] a{color:inherit}
+html[data-theme="dark"] a:hover{color:#FF6B6D}
+html[data-theme="dark"] input::placeholder{color:#8C91AE}
+html[data-theme="dark"] select option{background:#151A31;color:#F1F2F7}
+@media (prefers-reduced-motion: no-preference){
+  html.sz-anim *{transition: background-color .3s ease, color .3s ease, border-color .3s ease}
+}

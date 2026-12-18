@@ -1,25 +1,42 @@
-# Farmacias Suiza · Propuesta de diseño de la tienda en línea
+# Farmacias Suiza · Prototipo de la tienda en línea
 
-Sitio de presentación de la propuesta UX/UI para Farmacias Suiza: resumen, identidad aplicada, mapa del sitio, flujo de compra, pantallas, funcionalidades y hoja de ruta.
+Prototipo navegable de la tienda en línea de Farmacias Suiza. Funciona directo en GitHub Pages, sin servidor ni instalación.
 
-## Antes de publicar
+- `index.html` es el inicio de la tienda. Los menús y botones llevan a las demás pantallas.
+- El botón **Pantallas** (abajo a la izquierda) permite saltar a cualquier pantalla, incluidas la bienvenida, el login, el chat y la versión de celular.
+- Funcionan: el modo oscuro, domicilio o retiro, los filtros y pestañas, el carrito, el chat con Suizito, la oferta del día, el visor de la revista y las preguntas frecuentes.
+- Los precios, productos y direcciones son de ejemplo.
 
-1. Las capturas de las 16 pantallas ya están en `pantallas/` (JPG optimizadas). Si actualizas un mockup, exporta de nuevo su PNG desde el lienzo y reemplaza el archivo con el mismo nombre en `.jpg`.
+## Publicar o actualizar en GitHub Pages
 
-2. **Reemplaza los textos entre corchetes** en `index.html`:
-   - `[Tu nombre o estudio]` (aparece 2 veces)
-   - `[tu-correo@dominio.com]`
-   - `[ENLACE-AL-PROTOTIPO]` (aparece 2 veces): el enlace para compartir del lienzo de diseño, o bórralo si no lo vas a compartir.
-   - `[Fechas]` en las tres fases de la hoja de ruta.
+1. En el repositorio, borra los archivos anteriores si quieres empezar limpio: `index.html`, `pantallas/`, etc.
+2. **Add file › Upload files** y arrastra **todo el contenido** de esta carpeta (los `.html`, los `.js`, `README.md` y la carpeta `assets/`). Toca **Commit changes**.
+3. En **Settings › Pages** debe estar: *Deploy from a branch*, rama **main**, carpeta **/ (root)**.
+4. En uno o dos minutos se actualiza `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
 
-## Publicar en GitHub Pages
+## Archivos
 
-1. Entra a github.com y crea un repositorio nuevo, por ejemplo `farmacias-suiza-propuesta`.
-2. En el repositorio, elige **Add file › Upload files** y arrastra **el contenido** de esta carpeta (`index.html`, `README.md`, `assets/` y `pantallas/`), no la carpeta en sí. Luego **Commit changes**.
-3. Ve a **Settings › Pages**. En *Build and deployment*, elige **Deploy from a branch**, rama **main** y carpeta **/ (root)**. Guarda.
-4. En uno o dos minutos la página queda en `https://TU-USUARIO.github.io/farmacias-suiza-propuesta/`.
+| Archivo | Pantalla |
+|---|---|
+| `index.html` | Inicio |
+| `Ciudad.html` | Bienvenida: ciudad y entrega |
+| `Login.html` | Ingresar / Crear cuenta |
+| `Categorias.html` | Todas las categorías |
+| `Categoria.html` | Listado de categoría |
+| `Producto.html` | Detalle de producto |
+| `Carrito.html` | Carrito y checkout |
+| `Promociones.html` | Promociones |
+| `OfertaDia.html` | Oferta del día |
+| `BabyDays.html` | Baby Days |
+| `Revista.html` | Revista Mi Ahorro |
+| `PlanSuiza.html` | Plan Suiza Contigo |
+| `Cuenta.html` | Mi cuenta |
+| `Sucursales.html` | Farmacias cercanas |
+| `Chatbot.html` | Asistente Suizito |
+| `Movil.html` | Inicio en el celular |
+
+`dc-lite.js` hace funcionar las pantallas y `proto-nav.js` dibuja el botón **Pantallas**, que no forma parte del diseño.
 
 ## Privacidad
 
-En una cuenta gratuita de GitHub, el repositorio de Pages tiene que ser **público**: cualquiera con el enlace (o que lo encuentre en tu perfil) puede ver los mockups y el código. La página ya pide a los buscadores no indexarla, pero eso no la hace privada. Si el cliente prefiere que no sea pública, compártele el prototipo directamente desde el lienzo de diseño o pregúntale antes de publicar.
-"# suiza_mokups" 
+En una cuenta gratuita, el repositorio de GitHub Pages es público: cualquiera con el enlace puede ver el prototipo. La página pide a los buscadores no indexarla, pero eso no la hace privada.
